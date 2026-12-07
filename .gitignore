@@ -1,0 +1,29 @@
+# Python virtual environments
+**/.venv/
+**/venv/
+**/env/
+**/.venv.venv/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Node dependencies
+**/node_modules/
+**/dist/
+
+# Database
+*.db
+*.db-wal
+*.db-shm
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
