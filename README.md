@@ -2,7 +2,21 @@
 
 An Industrial IoT traffic interlock and bay controller for factory corridors. The system demonstrates a framework-independent traffic state machine, priority-based scheduling, safe signal transitions, simulated PLC/controller communication, persistent junction state, idempotent telemetry ingestion, audit history, and a React operator console.
 
+<p align="center">
+  <a href="https://factory-interlock-system.vercel.app/"><strong>Live Application</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://backend-production-9ea61f6b.up.railway.app/docs"><strong>API Documentation (Swagger)</strong></a>
+</p>
+
 > **Assessment scope:** This is a software simulation of a factory traffic interlock system. The controller adapter simulates PLC behaviour; it is not connected to real traffic lights or industrial PLC hardware.
+
+## Live Deployment
+
+- **Main application:** <https://factory-interlock-system.vercel.app/>
+- **Backend API base URL:** <https://backend-production-9ea61f6b.up.railway.app>
+- **Interactive API documentation:** <https://backend-production-9ea61f6b.up.railway.app/docs>
+
+The frontend is deployed on Vercel and the FastAPI backend is deployed on Railway. The frontend uses `VITE_API_BASE_URL` to connect to the backend API.
 
 ## Project Structure
 
