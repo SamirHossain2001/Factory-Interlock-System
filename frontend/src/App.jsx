@@ -143,8 +143,8 @@ export default function App() {
         <div className="brand-block">
           <div className="brand-mark">
             <img
-              src="../public/traffic-light.png"
-              alt="Factory Logo"
+              src="/traffic-light.png"
+              alt="traffic-light Logo"
               className="brand-mark-image"
             />
           </div>
