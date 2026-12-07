@@ -411,16 +411,19 @@ def create_app(db_path: Optional[str] = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.coordinator = app_coordinator
+
+    allowed_origins = [
+        origin.strip()
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            "http://localhost:5173"
+        ).split(",")
+        if origin.strip()
+    ]
+
     application.add_middleware(
         CORSMiddleware,
-        allowed_origins = [
-            origin.strip()
-            for origin in os.getenv(
-                "CORS_ORIGINS",
-                "http://localhost:5173"
-            ).split(",")
-            if origin.strip()
-        ],
+        allow_origins=allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
