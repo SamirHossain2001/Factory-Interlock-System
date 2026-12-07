@@ -413,7 +413,14 @@ def create_app(db_path: Optional[str] = None) -> FastAPI:
     application.state.coordinator = app_coordinator
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allowed_origins = [
+            origin.strip()
+            for origin in os.getenv(
+                "CORS_ORIGINS",
+                "http://localhost:5173"
+            ).split(",")
+            if origin.strip()
+        ],
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
